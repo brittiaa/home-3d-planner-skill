@@ -20,7 +20,7 @@ function roboPlan(G,start){const {nx,nz,room,blk}=G,step=Math.round(0.32/CELL),s
   const cent=r=>{const S=segsBy[r];let a=0,b=0;S.forEach(([p])=>{a+=p%nx;b+=(p/nx)|0});return [a/S.length,b/S.length]};
   while(left.length){const ci=cur%nx,cj=(cur/nx)|0;left.sort((p,q)=>{const A=cent(p),B=cent(q);return Math.hypot(A[0]-ci,A[1]-cj)-Math.hypot(B[0]-ci,B[1]-cj)});
     const r=left.shift(),S=segsBy[r];let flip=false;
-    // parte dalla fila più vicina
+    // starts from the nearest row
     const fj=(S[0][0]/nx)|0,lj=(S[S.length-1][0]/nx)|0;if(Math.abs(lj-cj)<Math.abs(fj-cj))S.reverse();
     for(const [a,b] of S){const [p,q]=flip?[b,a]:[a,b];flip=!flip;const P=astar(G,cur,p);if(!P)continue;for(let k=1;k<P.length;k++)cells.push(P[k]);
       const Q=astar(G,p,q);if(Q){for(let k=1;k<Q.length;k++)cells.push(Q[k]);cur=q}else cur=p}}

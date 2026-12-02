@@ -5,52 +5,52 @@ description: Build and evolve a walkable 3D model of a real apartment (three.js,
 
 # Home 3D Planner
 
-Metodo completo e motore pronto per costruire il modello 3D navigabile di una casa reale e farlo evolvere: muri e aperture dalla pianta, mobili ricostruiti dalle foto dei prodotti, più scene di progetto, regole d'arredo con consigli, metro, export dei report, robot aspirapolvere e camminata con collisioni.
-Il repository contiene un **appartamento di esempio inventato**: si parte da lì e si sostituisce con la propria casa.
+A complete method and a ready engine to build a walkable 3D model of a real home and evolve it: walls and openings from the floor plan, furniture rebuilt from product photos, several project scenes, interior-design rules with advice, measuring tool, report export, robot vacuum and walk mode with collisions.
+The repository ships an **invented sample apartment**: start from it and replace it with the real home.
 
-## Cosa c'è
+## What is included
 
-| Percorso | Contenuto |
+| Path | Contents |
 |---|---|
-| `src/home3d.src.html` | Motore + esempio (HTML, CSS, JS; three.js r147 da CDN). `__PLAN__` riceve la pianta, facoltativa. |
-| `scripts/build.py` | Produce `dist/home3d.html` e controlla la sintassi con `node --check`. |
-| `scripts/check_all.sh` | Build + simulazione headless delle 4 scene + report regole + test collisioni. |
-| `scripts/plan_to_b64.py` | Converte la propria pianta (png/jpg) in `src/plan.b64`. |
-| `scripts/catalog.py`, `scripts/function_index.py` | Rigenerano `references/catalog.md` e `references/function-index.md`. |
-| `sim/` | three.js finto per Node: costruisce le scene senza WebGL, stampa ingombri, regole, collisioni; `draw.py` disegna la pianta dall'alto. |
-| `references/` | Il metodo, un tema per file. |
+| `src/home3d.src.html` | Engine + sample (HTML, CSS, JS; three.js r147 from CDN). `__PLAN__` receives the floor plan image, optional. |
+| `scripts/build.py` | Produces `dist/home3d.html` and checks the syntax with `node --check`. |
+| `scripts/check_all.sh` | Build + headless simulation of the 4 scenes + rules report + collision test. |
+| `scripts/plan_to_b64.py` | Converts your floor plan (png/jpg) into `src/plan.b64`. |
+| `scripts/catalog.py`, `scripts/function_index.py` | Regenerate `references/catalog.md` and `references/function-index.md`. |
+| `sim/` | Fake three.js for Node: builds the scenes without WebGL, prints footprints, rules, collisions; `draw.py` draws the plan from above. |
+| `references/` | The method, one topic per file. |
 
-## Flusso di lavoro
+## Workflow
 
-1. **Raccogli i dati:** pianta con una quota nota (per la scala), misure dei muri e delle aperture, foto della casa, link ai prodotti. Chiedi cosa non si può cambiare (pavimento, cucina, impianti) e quali scene servono.
-2. **Pianta → muri e stanze** (`references/02-pianta-e-muri.md`): calibra la scala `K` e l'origine, poi `ROOMS` e `wall()` con porte e finestre. Controlla subito in camminata e con Metro → Distanza.
-3. **Mobili** (`03` e `04`): un costruttore per ogni pezzo, misure dalla scheda prodotto, forme dalla foto; posiziona in `buildNow(F)` per ogni scena.
-4. **Controlla** con Metro → Regole (`05`) e con la camminata; correggi quello che è rosso o spiega perché resta così.
-5. **Modifiche testuali sicure:** sostituzioni esatte con conteggio verificato (`assert s.count(a)==1`). Mai `sed` con regex su codice minificato. Salva una copia prima delle modifiche grosse.
-6. **Build e prova:** `bash scripts/check_all.sh`: niente `SHOWERR`, `items N` per ogni scena, nessuna eccezione nelle regole.
-7. **Pubblica** (`09`): pagina privata finché ci si lavora; dichiara la capability `downloads` prima di pubblicare l'export.
-8. **Rispondi** breve: cosa è cambiato, i numeri che contano, cosa resta da decidere. Se non puoi vedere il WebGL dillo e chiedi un controllo visivo o l'export del report regole.
+1. **Collect the data:** floor plan with a known dimension (for scale), wall and opening sizes, photos of the home, product links. Ask what cannot change (floor, kitchen, services) and which scenes are needed.
+2. **Plan → walls and rooms** (`references/02-floor-plan-and-walls.md`): calibrate scale `K` and origin, then `ROOMS` and `wall()` with doors and windows. Check right away in walk mode and with Measure → Distance.
+3. **Furniture** (`03` and `04`): one builder per piece, dimensions from the product sheet, shapes from the photo; place them in `buildNow(F)` for each scene.
+4. **Check** with Measure → Rules (`05`) and in walk mode; fix what is red or explain why it stays.
+5. **Safe text edits:** exact replacements with a verified count (`assert s.count(a)==1`). Never `sed` with regexes on minified code. Save a copy before big changes. In single-quoted JS strings write apostrophes as ’.
+6. **Build and test:** `bash scripts/check_all.sh`: no `SHOWERR`, `items N` for every scene, no exception in the rules.
+7. **Publish** (`09`): keep the page private while working; declare the `downloads` capability before publishing the export.
+8. **Reply** briefly: what changed, the numbers that matter, what is left to decide. If you cannot see WebGL, say so and ask for a visual check or the rules report export.
 
-## Riferimenti
+## References
 
-- `references/01-architettura.md` – struttura del file, coordinate (pianta → metri, ala ruotata), scene `STY`, render a richiesta.
-- `references/02-pianta-e-muri.md` – stanze, muri, aperture, porte (`wall`, `mkSwing`), battiscopa, anti z-fighting, pianta di esempio.
-- `references/03-modellare-dalle-foto.md` – dalla foto prodotto alla geometria: misure, profili estrusi, superellissoidi, torniti, deformazioni per vertice; materiali.
-- `references/04-mobili-e-interazioni.md` – costruttori, parti apribili, vani interni, scelte (divano, tavolo, sedie), pezzi notevoli.
-- `references/05-regole-arredo.md` – motore delle regole e tabella completa con ID, soglie, fonti e consigli.
-- `references/06-strumenti.md` – Metro, regole interattive, export, robot, camminata con collisioni, Costruisci.
-- `references/07-prestazioni.md` – merge statico, colori per vertice, ombre manuali, DPR adattivo.
-- `references/08-verifica-headless.md` – uso di `sim/` e i suoi limiti noti.
-- `references/09-pubblicazione.md` – pagina come artifact, versioni, capability `downloads`.
-- `references/10-lezioni.md` – cosa ha funzionato e cosa no nelle iterazioni con chi abita la casa.
-- `references/guida-stili.md` – principi e palette mid-century e Japandi.
-- `references/catalog.md`, `references/function-index.md` – generati dal sorgente.
+- `references/01-architecture.md` – file structure, coordinates (plan → metres, rotated wing), `STY` scenes, on-demand rendering.
+- `references/02-floor-plan-and-walls.md` – rooms, walls, openings, doors (`wall`, `mkSwing`), skirting, anti z-fighting, sample plan.
+- `references/03-modelling-from-photos.md` – from a product photo to geometry: dimensions, extruded profiles, super-ellipsoids, lathes, per-vertex shaping; materials.
+- `references/04-furniture-and-interactions.md` – builders, opening parts, real interiors, choices (sofa, table, chairs), notable pieces.
+- `references/05-interior-rules.md` – the rules engine and the full table with IDs, thresholds, sources and advice.
+- `references/06-tools.md` – Measure, interactive rules, export, robot, walk mode with collisions, Build.
+- `references/07-performance.md` – static merging, vertex colours, manual shadows, adaptive DPR.
+- `references/08-headless-verification.md` – using `sim/` and its known limits.
+- `references/09-publishing.md` – the page as an artifact, versions, `downloads` capability.
+- `references/10-lessons.md` – what worked and what did not in the iterations with the people who live in the home.
+- `references/style-guide.md` – mid-century and Japandi principles and palettes.
+- `references/catalog.md`, `references/function-index.md` – generated from the source.
 
-## Regole d'oro
+## Golden rules
 
-- Le misure vengono dai link e dalle foto che dà chi abita la casa: chiedi il link, leggi la scheda, ricava le proporzioni dalla foto. Mai un modello "simile".
-- Ogni pezzo nuovo si verifica con le regole e con la camminata: ingombri, porte che si aprono, passaggi ≥ 60 cm.
-- Superfici complanari = z-fighting: sfasa (`zj()`), sporgi gli stipiti nel vano, sfalsa i pavimenti.
-- Il mock gonfia i box di `ExtrudeGeometry` e dei cilindri parziali: se un numero non torna, rifai il conto a mano sulle coordinate prima di spostare un mobile.
-- I bounding box di oggetti tondi ruotati gonfiano gli ingombri (√2): ruota le parti interne, non il gruppo.
-- La scena «Com'è ora» descrive la realtà; le proposte vanno nelle scene di progetto.
+- Dimensions come from the links and photos given by the people who live there: ask for the link, read the sheet, take proportions from the photo. Never a "similar" model.
+- Every new piece is checked with the rules and in walk mode: footprints, doors that open, paths ≥ 60 cm.
+- Coplanar surfaces = z-fighting: offset (`zj()`), let jambs protrude into the opening, stagger floors.
+- The mock inflates the boxes of `ExtrudeGeometry` and partial cylinders: if a number looks wrong, redo it by hand from the coordinates before moving a piece.
+- Bounding boxes of rotated round objects inflate footprints (√2): rotate the inner parts, not the group.
+- The «As is» scene describes reality; proposals go into the project scenes.

@@ -1,8 +1,8 @@
-"""Disegna dall'alto gli ingombri di una scena (fp_<scena>.json prodotto da mock2.js) → top_<scena>.png.
-Uso: python3 draw.py future [pianta.png]   (la pianta è facoltativa)"""
+"""Draws a scene's footprints from above (fp_<scene>.json produced by mock2.js) → top_<scene>.png.
+Usage: python3 draw.py future [plan.png]   (the plan image is optional)"""
 import json, sys
 from PIL import Image, ImageDraw
-K = 83.4; OX = 800; OY = 590; S = 60  # px per metro nel disegno
+K = 83.4; OX = 800; OY = 590; S = 60  # px per metre in the drawing
 st = sys.argv[1]
 fp = json.load(open(f'fp_{st}.json'))
 fp = [it for it in fp if it.get('grp') in ('furn','fixed') and all(q is not None for p in it['pts'] for q in p)]
@@ -10,7 +10,7 @@ xs = [p[0] for it in fp for p in it['pts']]; zs = [p[1] for it in fp for p in it
 x0, x1, z0, z1 = min(xs) - 0.5, max(xs) + 0.5, min(zs) - 0.5, max(zs) + 0.5
 W, H = int((x1 - x0) * S), int((z1 - z0) * S)
 im = Image.new('RGB', (W, H), 'white')
-if len(sys.argv) > 2:  # pianta sotto, in coordinate px di pianta (K, OX, OY)
+if len(sys.argv) > 2:  # plan underneath, in floor-plan px coordinates (K, OX, OY)
     pl = Image.open(sys.argv[2]).convert('RGB')
     box = (int(x0 * K + OX), int(z0 * K + OY), int(x1 * K + OX), int(z1 * K + OY))
     im = Image.blend(pl.crop(box).resize((W, H)), im, 0.35)
