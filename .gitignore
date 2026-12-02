@@ -1,0 +1,7 @@
+dist/
+src/plan.b64
+sim/fp_*.json
+sim/dump_*.json
+sim/*.png
+src/*.v*.html
+__pycache__/
